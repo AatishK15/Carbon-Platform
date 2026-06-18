@@ -48,7 +48,7 @@ export async function PUT(request: Request) {
     if (!userId) return NextResponse.json({ success: false, error: 'User ID required' }, { status: 400 });
 
     const parsed = adminUpdateUserSchema.safeParse(data);
-    if (!parsed.success) return NextResponse.json({ success: false, error: parsed.error.errors[0].message }, { status: 400 });
+    if (!parsed.success) return NextResponse.json({ success: false, error: parsed.error.issues[0].message }, { status: 400 });
 
     const user = await prisma.user.update({ where: { id: userId }, data: parsed.data });
     return NextResponse.json({ success: true, data: user });

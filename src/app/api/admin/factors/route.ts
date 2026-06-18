@@ -23,7 +23,7 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
     const parsed = createEmissionFactorSchema.safeParse(body);
-    if (!parsed.success) return NextResponse.json({ success: false, error: parsed.error.errors[0].message }, { status: 400 });
+    if (!parsed.success) return NextResponse.json({ success: false, error: parsed.error.issues[0].message }, { status: 400 });
 
     const factor = await prisma.emissionFactor.create({ data: parsed.data });
     return NextResponse.json({ success: true, data: factor }, { status: 201 });
@@ -39,7 +39,7 @@ export async function PUT(request: Request) {
     if (!id) return NextResponse.json({ success: false, error: 'Factor ID required' }, { status: 400 });
 
     const parsed = updateEmissionFactorSchema.safeParse(data);
-    if (!parsed.success) return NextResponse.json({ success: false, error: parsed.error.errors[0].message }, { status: 400 });
+    if (!parsed.success) return NextResponse.json({ success: false, error: parsed.error.issues[0].message }, { status: 400 });
 
     const factor = await prisma.emissionFactor.update({ where: { id }, data: parsed.data });
     return NextResponse.json({ success: true, data: factor });

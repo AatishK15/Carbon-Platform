@@ -45,7 +45,7 @@ export const updateProfileSchema = z.object({
 export const emissionCategories = ['transport', 'electricity', 'food', 'waste', 'lifestyle'] as const;
 
 export const createEmissionSchema = z.object({
-  category: z.enum(emissionCategories, { errorMap: () => ({ message: 'Invalid emission category' }) }),
+  category: z.enum(emissionCategories, { message: 'Invalid emission category' }),
   subcategory: z.string().min(1, 'Subcategory is required').max(100).trim(),
   quantity: z.number().positive('Quantity must be positive').max(1000000, 'Quantity is too large'),
   unit: z.string().min(1, 'Unit is required').max(50).trim(),

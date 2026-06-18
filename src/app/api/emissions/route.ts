@@ -14,7 +14,7 @@ export async function GET(request: Request) {
     const query = emissionQuerySchema.safeParse(Object.fromEntries(searchParams));
 
     if (!query.success) {
-      return NextResponse.json({ success: false, error: query.error.errors[0].message }, { status: 400 });
+      return NextResponse.json({ success: false, error: query.error.issues[0].message }, { status: 400 });
     }
 
     const result = await EmissionService.list(userId, query.data);
@@ -34,7 +34,7 @@ export async function POST(request: Request) {
     const parsed = createEmissionSchema.safeParse(body);
 
     if (!parsed.success) {
-      return NextResponse.json({ success: false, error: parsed.error.errors[0].message }, { status: 400 });
+      return NextResponse.json({ success: false, error: parsed.error.issues[0].message }, { status: 400 });
     }
 
     const emission = await EmissionService.create(userId, parsed.data);
